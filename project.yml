@@ -1,0 +1,44 @@
+name: FinderTools
+options:
+  bundleIdPrefix: com.jacobmaynard
+  deploymentTarget:
+    macOS: "14.0"
+  xcodeVersion: "16.0"
+
+settings:
+  base:
+    DEVELOPMENT_TEAM: J2BA26F2V7
+    CODE_SIGN_IDENTITY: "Apple Development"
+    CODE_SIGN_STYLE: Automatic
+
+targets:
+  FinderTools:
+    type: application
+    platform: macOS
+    sources:
+      - FinderTools
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.jacobmaynard.FinderTools
+        INFOPLIST_FILE: FinderTools/Info.plist
+        CODE_SIGN_ENTITLEMENTS: FinderTools/FinderTools.entitlements
+        COMBINE_HIDPI_IMAGES: true
+        MACOSX_DEPLOYMENT_TARGET: "14.0"
+        SWIFT_VERSION: "5.0"
+    dependencies:
+      - target: FinderToolsExtension
+
+  FinderToolsExtension:
+    type: app-extension
+    platform: macOS
+    sources:
+      - FinderToolsExtension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.jacobmaynard.FinderTools.FinderToolsExtension
+        INFOPLIST_FILE: FinderToolsExtension/Info.plist
+        CODE_SIGN_ENTITLEMENTS: FinderToolsExtension/FinderToolsExtension.entitlements
+        MACOSX_DEPLOYMENT_TARGET: "14.0"
+        SWIFT_VERSION: "5.0"
+        SKIP_INSTALL: true
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/../Frameworks @executable_path/../../../../Frameworks"

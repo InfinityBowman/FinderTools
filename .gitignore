@@ -1,0 +1,8 @@
+FinderTools.xcodeproj/
+build/
+DerivedData/
+*.xcuserstate
+*.xcuserdatad
+xcuserdata/
+.DS_Store
+_reference/
